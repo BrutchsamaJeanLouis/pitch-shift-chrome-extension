@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Pitch shifter - HTML5 Video audio FX",
+  "short_name": "Pitch shifter",
+  "version": "1.6",
+  "description": "Pitch shift the audio in HTML5 videos on any webpage, e.g., YouTube",
+  "author": "Foxdog Studios",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_popup": "controls.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": [
+        "jungle.js",
+        "content_script.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
